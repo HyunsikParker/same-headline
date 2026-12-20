@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Can one study room lead overall and trail in both student groups? Build two data sets with the same headline.">
+  <title>Same Headline · The campus desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.5 5v14Q8 17 12 20q4-3 9.5-1V5Q16 3 12 6v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="light" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-8a7 7 0 0 0-14 0c0 4 4 4 4 8Zm1 4h4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1 0 10h-4m0-16-6 6 6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zm11-3h1"/></symbol>
+  </svg>
+  <a href="#content" class="skip">Skip to the lesson</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ad4d25" d="M1 6h27v29H1z"/><path fill="#2757bb" stroke="white" stroke-width="2" d="M9 2h22l8 8v23H9z"/><path fill="#c6dcff" d="M30 3v8h8z"/><path stroke="white" stroke-width="2.6" d="M15 12h11M15 18h18m-18 6h14"/></svg>
+        Same Headline
+      </div>
+      <div class="actions">
+        <button type="button" data-action="guide" class="quiet"><svg aria-hidden="true"><use href="#book"/></svg>Teacher guide</button>
+        <button type="button" data-action="restart" class="quiet" aria-label="Start over" title="Start over"><svg aria-hidden="true"><use href="#reset"/></svg><span class="wide">Start over</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav aria-label="Lesson progress" id="steps"></nav>
+    <main id="content" tabindex="-1">
+      <noscript>This lesson uses JavaScript to move counts between groups. You can also use the paper exercise in the teacher materials.</noscript>
+    </main>
+    <footer>
+      <span>Same Headline · A statistics lesson</span>
+      <div class="actions"><button type="button" data-action="sources" class="link">Sources &amp; credits</button>
+      <a href="index.html" download="same-headline.html" id="save-app" class="link" hidden>Save offline copy</a></div>
+    </footer>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-heading"><h2 id="guide-title">Teacher guide</h2><button aria-label="Close teacher guide" data-action="close" class="square"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="guide-body">
+      <p class="kicker">Introductory statistics · 12 minutes</p>
+      <p>Give pairs of students a copy desk assignment. A campus reporter wants to recommend East because its pass rate is higher. What can the editor print?</p>
+      <ol class="lesson">
+        <li><b>Predict · 2 minutes.</b> Ask each student to make a private prediction before seeing the subgroup scores. Ask which number would change their mind.</li>
+        <li><b>Build · 4 minutes.</b> One partner adjusts the counts. The other checks that the pass totals and group sizes stay fixed. Switch roles halfway through. Arrow keys move a slider one pass at a time.</li>
+        <li><b>Explain · 3 minutes.</b> Ask the pair to show how both tables fit the headline. Before changing the weights, ask which room would lead with an equal mix of students. What changed in the calculation?</li>
+        <li><b>Check · 3 minutes.</b> Have students work alone on the sports and library stories. Ask for the denominators, then ask what a fair comparison would require.</li>
+      </ol>
+      <button class="primary" data-action="sheet"><svg aria-hidden="true"><use href="#print"/></svg>Print blank worksheet</button>
+      <details><summary>Answer key and discussion prompts</summary>
+        <p>First-time passes of 12 in East and 42 in West put East ahead in both groups. Try 8 and 38 instead. West now leads 47.5% to 40% and 90% to 82.5%. The overall rates stay at 74% and 56%.</p>
+        <p>East has four times as many returning students as West. Ask what happens if the two rooms get identical weights. Ask why that still cannot tell us what would happen to a student who switched rooms.</p>
+        <p>Justice led in each season. Jeter led across both: 195/630 versus 149/551. Most of Jeter’s at-bats came in the higher-rate year. In the library story the branches have equal weights. North leads in both groups and overall.</p>
+        <p>For an extension, use the map after the build. Can a tie count as a reversal? Does the fraction of blue or orange squares tell us the probability of a real room’s result? No sampling process is specified.</p>
+      </details>
+      <details><summary>How to read an exit slip</summary>
+        <p>The slip records the initial prediction, the saved counts, help used and first answers. Use the prediction to start a discussion. Look for a valid split, an explanation that refers to unequal weights, a correct pooled comparison and a claim that avoids inferring cause.</p>
+        <p>Check the student’s reasoning aloud or on paper. Someone who used the example can still explain the mechanism. A correct click alone is weak evidence.</p>
+        <p>The lesson keeps answers in this tab until a restart or reload. Students decide whether to save a plain-text copy locally.</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="sources" aria-labelledby="source-title">
+    <div class="dialog-heading"><h2 id="source-title">Sources &amp; credits</h2><button aria-label="Close sources" data-action="close" class="square"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="guide-body">
+      <p>The campus and library cases are fictional. The baseball numbers come from regular-season batting records for 1995 and 1996.</p>
+      <ul class="lesson">
+        <li>Major League Baseball: <a target="_blank" rel="noopener noreferrer" href="https://www.mlb.com/player/derek-jeter-116539">Derek Jeter</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.mlb.com/player/david-justice-116798">David Justice</a>. H counts hits and AB counts at-bats.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://tasks.illustrativemathematics.org/content-standards/tasks/1588">Illustrative Mathematics, task 1588</a>, discusses the same batting records. This lesson uses its own questions.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://plato.stanford.edu/entries/paradox-simpson/">Stanford Encyclopedia of Philosophy</a> explains how associations can reverse when groups are combined.</li>
+        <li>The ASA’s <a target="_blank" rel="noopener noreferrer" href="https://amstat.quarto.pub/college-gaise/recommendations/recommendation-05.html">College GAISE recommendations</a> informed the lesson’s use of multiple variables.</li>
+      </ul>
+      <p>OpenAI Codex helped design the exercises, write the application and check the calculations. The lesson runs locally without an AI service. Source links open in a new tab and require internet access.</p>
+    </div>
+  </dialog>
+  <dialog id="restart" aria-labelledby="restart-title">
+    <div class="dialog-heading"><h2 id="restart-title">Start over?</h2></div>
+    <div class="guide-body">
+      <p>Your prediction, saved split and answers will be cleared from this tab. Downloaded copies will stay on your device.</p>
+      <div class="actions"><button class="outline" data-action="close" autofocus>Keep working</button><button class="primary" data-action="confirm">Start over</button></div>
+    </div>
+  </dialog>
+  <pre id="paper" hidden></pre>
+  <p id="live" aria-live="polite" aria-atomic="true" class="sr"></p>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

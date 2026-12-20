@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en" data-standalone>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Can one study room lead overall and trail in both student groups? Build two data sets with the same headline.">
+  <title>Same Headline · The campus desk</title>
+  <link rel="icon" href="data:,">
+  <style>
+* { box-sizing:border-box }
+:root {
+  --ink:#142236; --muted:#4e5f73; --line:#d4dce5; --ground:#f3f6f9;
+  --blue:#214fad; --rust:#a64316; --green:#116048; --ui:#173c85;
+  --serif:Georgia, "Times New Roman", serif;
+  font:100%/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color:var(--ink); background:var(--ground); font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+body,h1,h2,h3,p,ol,ul,fieldset { margin:0 }
+body { min-width:0 }
+*::selection { background:#d6e6ff; color:#11233b }
+h1,h2,h3 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); letter-spacing:-.028em }
+h1 { font-size:clamp(2.25rem,5.4vw,4.65rem); letter-spacing:-.047em; line-height:1.04 }
+h2 { font-size:clamp(1.4rem,2.6vw,2rem) }
+h3 { font-size:1.16rem; letter-spacing:-.01em; line-height:1.4 }
+p { color:var(--muted); text-wrap:pretty }
+strong,b { font-weight:680 }
+a,.link { color:var(--ui); text-underline-offset:.19em; text-decoration-thickness:1px }
+a { overflow-wrap:anywhere }
+button,input { font:inherit; color:inherit }
+button,summary,input[type=range],.lattice { -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+  border:1px solid transparent; border-radius:7px; min-height:44px;
+  padding:.58rem 1rem; background:transparent; line-height:1.35;
+  font-weight:630; transition:background-color .14s, border-color .14s, box-shadow .14s;
+}
+button:active:not([aria-disabled=true]) { box-shadow:inset 0 0 0 60px #14223612 }
+button[aria-disabled=true] { cursor:default }
+button.quiet[aria-disabled=true],button.square[aria-disabled=true] { color:#67778b; background:transparent }
+button svg,.step svg,.fixed svg { width:1.16rem; height:1.16rem; flex-shrink:0; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round }
+button,.wrap,.room,.actions,.guide-body,.result,.weights>div,.atlas>div,td,th { min-width:0 }
+:focus-visible { outline:3px solid #b64b15; outline-offset:4px }
+main:focus { outline:none }
+[hidden] { display:none!important }
+.sr,.symbols,.skip:not(:focus) { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.skip:focus { display:block; position:absolute; background:white; padding:1rem; z-index:10; top:5px; left:5px }
+.east { color:var(--blue); --tone:var(--blue); --tint:#e7efff }
+.west { color:var(--rust); --tone:var(--rust); --tint:#ffede2 }
+.outline,.square { background:white; border-color:#aab8ca; color:var(--ink) }
+.primary { background:var(--ink); color:white; border-color:var(--ink) }
+.quiet { padding:.5rem .7rem; font-size:.93rem }
+.link { padding:.35rem .05rem; font-size:.93rem; text-decoration:underline }
+.square { width:44px; height:44px; font-size:1.4rem; padding:0; line-height:1; border-radius:8px }
+.actions,.bar,.brand,.legend,.sheet-head,.key,.fixed,.tools,.room-name,.breakout,.range-label,.edges,.tray,.question-row,.flow,.dialog-heading,footer { display:flex; align-items:center; gap:.65rem }
+.bar,.sheet-head,.tools,.room-name,.breakout,.range-label,.edges,.tray,.question-row,.flow,.dialog-heading,footer { justify-content:space-between }
+.wrap { width:min(1064px,calc(100% - 80px)); margin-inline:auto }
+.mast { background:white; border-bottom:1px solid var(--line) }
+.bar { min-height:74px }
+.brand { gap:.7rem; color:var(--ink); font:bold 1.59rem/1 var(--serif); letter-spacing:-.055em; white-space:nowrap }
+.brand svg { width:35px; height:35px }
+nav { display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; margin:1.4rem 0 0 }
+.step { display:flex; align-items:center; gap:.65rem; color:#5e6d7f; border-bottom:3px solid #d4dce6; font-size:.92rem; font-weight:600; padding:.15rem 0 .68rem }
+.step span { display:inline-flex; width:1.25rem; justify-content:center; align-items:center; font-size:.79rem; font-weight:700; letter-spacing:.03em }
+.step svg { width:1rem; height:1rem; stroke-width:2.5 }
+.step[aria-current] { color:var(--ink); border-color:var(--ink) }
+.step.done { color:var(--green); border-color:#83bcac }
+main { padding-top:clamp(2rem,4.3vw,3.5rem); min-height:55vh }
+main:has(.compact) { padding-top:clamp(1.4rem,3vw,2.1rem) }
+.kicker { font-size:.76rem; text-transform:uppercase; letter-spacing:.135em; font-weight:715; color:var(--muted); margin-bottom:.75rem }
+.intro { margin-bottom:2rem }
+.intro>p:last-child { max-width:42em; font-size:1.11rem; margin-top:.78rem; line-height:1.52 }
+.compact { margin-bottom:1.35rem }
+.compact h1 { font-size:clamp(2.05rem,4.1vw,3.2rem) }
+.compact .kicker { margin-bottom:.5rem }
+.compact>p:last-child { font-size:1.04rem; max-width:62em; margin-top:.6rem }
+.sheet { background:white; border:1px solid #cfd8e3; border-radius:14px; box-shadow:0 3px 4px #112c4d06 }
+.report { padding:1.5rem 2rem 1.55rem }
+.sheet-head { border-bottom:1px solid var(--line); padding-bottom:1.25rem; margin-bottom:1.6rem; flex-wrap:wrap }
+.sheet-head h2 { font-size:1.48rem }
+.legend { gap:1.35rem; font-size:.84rem; font-weight:550; color:var(--muted) }
+.legend span { display:inline-flex; align-items:center; gap:.48rem; white-space:nowrap }
+.legend i,.key i,.seats i { display:block; border:1.6px solid #8b9aad; aspect-ratio:1; background:#fff; border-radius:29% }
+.legend i,.key i { width:.84rem }
+.filled,.seats .filled,.legend .filled,.key i { border-color:currentColor; background:currentColor }
+.legend .filled { color:var(--ink) }
+.key { font-family:inherit; gap:.53rem; line-height:1.2 }
+.key i { width:.77rem; border-radius:2px }
+.rooms { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,6vw,5.2rem); position:relative }
+.rooms:after { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line) }
+.room-name { margin-bottom:1rem }
+.room-name h3,.room-name h2 { font-weight:720; font-family:inherit; font-size:1.42rem; line-height:1.15; letter-spacing:-.03em; display:flex }
+.room-name strong { color:var(--ink); font-size:1.5rem; letter-spacing:-.03em; line-height:1.2 }
+.room-name small { font-size:.91rem; color:var(--muted); font-weight:500; letter-spacing:0 }
+.seats { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:clamp(3px,.44vw,6px); width:100% }
+.seats i { border-radius:25% }
+.mix { display:flex; align-items:center; gap:1.2rem; margin-top:1rem; font-size:.95rem }
+.mix b { color:var(--ink) }
+.mix>span+span { padding-left:1.1rem; border-left:1px solid var(--line) }
+.question-row { gap:1.4rem; margin:2rem 0 .4rem }
+.question-row h2 { font-size:clamp(1.38rem,2.1vw,1.78rem); max-width:26em; line-height:1.25 }
+.question-row em { color:var(--rust) }
+.question-row p { margin-top:.55rem }
+.choices { flex-shrink:0 }
+.choices button { min-height:50px; padding:.65rem 1rem; gap:.7rem }
+.choices svg { width:1rem }
+footer { margin-top:3.2rem; min-height:84px; padding:1rem 0; color:var(--muted); font-size:.86rem; border-top:1px solid var(--line); flex-wrap:wrap }
+footer .actions { gap:1.3rem }
+footer .link { color:var(--muted); font-size:.86rem }
+.editor { padding:1.25rem 1.85rem .58rem }
+.editor .room-name { margin-bottom:1.1rem }
+.fixed { color:var(--muted); font-size:.9rem; gap:.38rem; font-weight:550 }
+.fixed svg { height:1rem; width:1rem }
+.subgrid { display:grid; grid-template-columns:minmax(0,var(--first)) minmax(0,var(--returning)); gap:1rem; position:relative; align-items:center }
+.subgrid .seats { gap:0; justify-items:center; position:relative }
+.subgrid .seats+.seats:before { content:""; position:absolute; top:0; bottom:0; width:1px; left:calc(-.5rem - .5px); background:#9aa8ba }
+.subgrid i { width:76%; margin-block:12%; }
+.breakout { font-size:.89rem; margin-top:.6rem; color:var(--muted) }
+.breakout b { margin-left:.18rem; color:var(--ink) }
+.range-label { font-size:.92rem; font-weight:640; color:var(--ink); margin-top:1.02rem; border-top:1px solid var(--line); padding-top:.7rem }
+.range-label strong { font-size:1.34rem; line-height:1.1; color:var(--tone,var(--ink)) }
+.control { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:.8rem; margin-top:.58rem; align-items:center }
+input[type=range] { display:block; width:100%; margin:0; height:44px; min-width:0; accent-color:var(--tone,var(--ui)); touch-action:pan-y }
+.tools { border-top:1px solid var(--line); margin-top:1.1rem; padding-top:.42rem }
+.tools .actions { gap:.45rem }
+.result { margin-top:1.12rem; background:white; border:1px solid var(--line); border-radius:13px; padding:0 1.85rem }
+table { border-collapse:collapse; width:100%; text-align:right; line-height:1.4 }
+th,td { font-size:.96rem; padding:.76rem .52rem; border-bottom:1px solid var(--line) }
+th { text-align:inherit; font-weight:620 }
+thead th { font-size:.85rem; color:var(--muted) }
+th:first-child { text-align:left; padding-left:0 }
+th:last-child,td:last-child { padding-right:0 }
+.rates td:nth-child(2),.rates td:nth-child(3) { width:30% }
+.frac { font-size:.88rem; color:var(--muted); margin-right:1.4rem; display:inline-block }
+.rates td b { display:inline-block; min-width:4.5rem }
+.leader { display:inline-block; min-width:4.5rem; padding:.17rem .55rem; background:var(--tint,#eef1f5); border-radius:4px; text-align:center; font-weight:670; font-size:.9rem }
+.tray { padding:1.15rem 0; gap:.8rem }
+.tray p { font-size:.94rem; margin-top:.13rem }
+.tray .actions { flex-shrink:0 }
+.success strong,.feedback.right { color:var(--green) }
+.success .primary { background:var(--green); border-color:var(--green) }
+.help { border-top:1px solid var(--line); padding:.95rem 0 1.1rem }
+.help p { color:var(--ink) }
+.info,.map { margin-top:1rem }
+summary { line-height:1.4; padding:.7rem 0; font-weight:630; min-height:44px }
+details>p { margin:.6rem 0; max-width:70ch }
+.compare { display:grid; gap:1.2rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.compare .sheet { padding:1.25rem 1.55rem .65rem }
+.compare table { table-layout:auto }
+.compare th,.compare td { padding:.7rem .4rem }
+.compare th:first-child { padding-left:0 }
+.compare td:last-child,.compare th:last-child { padding-right:0 }
+.compare .frac { display:block; margin:0; font-size:.83rem }
+.compare .rates td b { min-width:0 }
+.compare tr:last-child th,.compare tr:last-child td { border-bottom:0 }
+caption { text-align:left; color:var(--ink); font-weight:670; margin-bottom:.2rem; font-size:1.2rem }
+.explanation { margin:2.2rem 0; max-width:49rem }
+.explanation p { margin-top:.85rem; font-size:1.05rem }
+.explanation strong { color:var(--ink) }
+.mix-lab,.exercise,.exit { padding:1.8rem 2rem }
+.mix-lab>p,.exercise>p,.exit>p { margin-top:.65rem; max-width:72ch }
+.weights,.atlas { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem }
+.weights { padding:1.2rem 0 .7rem }
+.weights .range-label { border:0; margin:0; padding-top:0 }
+.edges,.axis { color:var(--muted); font-size:.84rem }
+.barrow { display:grid; grid-template-columns:3rem minmax(0,1fr) 6.1rem; align-items:center; gap:.65rem; min-height:44px }
+.barrow b:last-child { text-align:right }
+.barrow>div { background:#e4eaf2; border-radius:4px }
+.barrow i { display:block; height:20px; background:currentColor; border-radius:4px }
+#difference { color:var(--ink); font-weight:615; margin:0 0 .45rem }
+.map { padding:.7rem 2rem }
+.atlas { padding:1rem 0; gap:clamp(1.3rem,5vw,4.6rem) }
+.axis { text-align:center }
+.lattice { display:grid; grid-template-columns:repeat(21,1fr); gap:1px; width:min(100%,24rem); margin:.48rem auto }
+.lattice i,.map-key i { aspect-ratio:1; border-radius:2px; background:currentColor }
+.map-key i { display:block; width:.95rem }
+i.split { background:#c1cddc }
+i.tie { background:repeating-linear-gradient(45deg,#667384,#667384 3px,#fff 3px,#fff 5px) }
+.lattice .cursor { outline:2px solid var(--ink); outline-offset:1px; position:relative; box-shadow:inset 0 0 0 2px white }
+.map-key { list-style:none; padding:0; display:grid; gap:.45rem; margin-bottom:1rem }
+.map-key li { display:flex; align-items:center; gap:.7rem }
+.map-key b { margin-left:auto }
+#preview { min-height:4.7em; margin-top:.65rem }
+.exercise,.exit { margin-top:1.25rem }
+.quiz h3,form h3 { margin-bottom:1rem }
+.exercise>h2 { font-size:1.65rem }
+.answer { width:100%; background:white; text-align:left; justify-content:start; align-items:center; min-height:53px; border:1px solid #bdc8d6; margin:.28rem 0; font-weight:520; gap:.8rem; padding:.75rem 1rem }
+.answer span { display:inline-grid; flex:none; place-items:center; font-size:.84rem; width:1.68rem; height:1.68rem; border-radius:50%; background:#e8eef5; color:var(--ink); font-weight:700 }
+.answer[aria-pressed=true] { background:#edf3ff; border-color:var(--ui) }
+.answer[aria-pressed=true] span { background:var(--ui); color:white }
+.feedback { margin:1rem 0 .3rem; border-left:3px solid; padding:.55rem 0 .55rem 1rem }
+.feedback.retry { color:#943c17 }
+.flow,.exit .actions { margin-top:1.4rem }
+.sports { margin:1rem 0 }
+.sports td,.sports th { font-size:1rem }
+.sports td b { display:inline-block; min-width:4.4rem }
+.exercise .source-note { font-size:.88rem; margin-top:0 }
+form { margin-top:1rem }
+fieldset { display:inline-grid; grid-template-columns:1fr 1fr; gap:.8rem; min-width:0; width:calc(50% - 1rem); border:0; padding:0 1rem 1rem 0; margin-right:.5rem }
+legend { font-weight:660; padding:0; margin-bottom:.5rem }
+fieldset label { font-size:.9rem; color:var(--muted); font-weight:560; min-width:0 }
+input[type=text] { display:block; width:100%; min-width:0; font-size:1rem; color:var(--ink); border:1px solid #899bb0; border-radius:6px; padding:.59rem; margin-top:.23rem }
+input[aria-invalid=true] { border-color:var(--rust); background:#fff6ed }
+input:read-only:not([type=range]) { background:#f0f4f8 }
+#why,#library .quiz { margin-top:1.45rem }
+.exit { border-top:4px solid var(--green) }
+dialog { width:min(42rem,calc(100% - 2rem)); max-width:none; max-height:86dvh; border:1px solid #afbdce; padding:0; border-radius:15px; color:var(--ink); box-shadow:0 15px 50px #17283b22; overscroll-behavior:contain }
+dialog::backdrop { background:#0e22395e }
+body:has(dialog[open]) { overflow:hidden }
+.dialog-heading { position:sticky; z-index:2; top:0; padding:1rem 1.7rem; background:white; border-bottom:1px solid var(--line) }
+.dialog-heading .square { border:0 }
+.guide-body { padding:1.45rem 1.7rem 1.8rem }
+.guide-body .primary { margin-bottom:1rem }
+.guide-body details { border-top:1px solid var(--line) }
+.guide-body details p { margin:.1rem 0 .85rem }
+.lesson { margin:1.3rem 0; padding-left:1.45rem }
+.lesson li { padding-left:.35rem; margin-bottom:.84rem }
+#restart { max-width:28rem }
+#restart .actions { justify-content:flex-end; margin-top:1.5rem }
+#restart .primary { margin:0 }
+@media (hover:hover) {
+  button:is(.quiet,.square,.outline):hover:not([aria-disabled=true]),.answer:hover:not([aria-disabled=true]) { background:#ebf2ff; border-color:#b1c4e6 }
+  .primary:hover,.success .primary:hover { background:#254b94; border-color:#254b94 }
+  .link:hover,a:hover { text-decoration-thickness:2px }
+  summary:hover { color:var(--ui) }
+  .lattice i:hover { outline:2px solid var(--ink); position:relative }
+}
+@media (max-width:950px) {
+  .wrap { width:calc(100% - 48px) }
+  .report,.editor,.result { padding-inline:1.25rem }
+  .rooms { gap:2.6rem }
+  .choices button { gap:.4rem; padding:.58rem .76rem }
+  .compare { gap:.8rem }
+  .compare .sheet { padding:1rem .9rem .45rem }
+  .compare .leader { min-width:3.3rem; padding:.15rem .35rem }
+  .compare th,.compare td { font-size:.88rem; padding:.54rem .2rem }
+  .compare .frac { font-size:.78rem }
+  .weights { gap:2rem }
+  .breakout { font-size:.82rem }
+}
+@media (max-width:810px) {
+  .question-row { flex-direction:column; align-items:start; gap:1rem }
+  .choices button { padding-inline:1.1rem }
+  .breakout span b { display:block; margin:.08rem 0 0; font-size:.95rem }
+  .breakout span+span { text-align:right }
+  .range-label { margin-top:.6rem }
+  .frac { display:block; margin:0 }
+  .result .rates td b { min-width:0 }
+  .weights { gap:1.35rem }
+  .barrow { gap:.5rem; font-size:.93rem; grid-template-columns:2.4rem minmax(0,1fr) 5.4rem }
+  .atlas { gap:1.4rem }
+  .tray .primary { max-width:12rem }
+  .tray .primary svg { display:none }
+}
+@media (max-width:700px) {
+  .wrap { width:calc(100% - 36px) }
+  .brand { font-size:1.34rem; gap:.48rem }
+  .brand svg { width:31px; height:31px }
+  .wide { display:none }
+  .bar { min-height:63px; gap:.3rem }
+  .bar .actions { gap:.35rem }
+  .bar .quiet { padding:.42rem; font-size:.86rem; gap:.33rem }
+  .bar [data-action=restart] { width:44px }
+  nav { margin-top:1rem }
+  .step { font-size:.83rem; gap:.31rem; padding-bottom:.45rem }
+  .step span { font-size:.71rem; width:1rem }
+  .intro,.compact { margin-bottom:1.35rem }
+  .intro>p:last-child,.compact>p:last-child { font-size:1rem }
+  .kicker { font-size:.7rem; letter-spacing:.105em; margin-bottom:.58rem }
+  main, main:has(.compact) { padding-top:1.6rem }
+  .sheet,.result { border-radius:11px }
+  .sheet-head { padding-bottom:.86rem; margin-bottom:1rem; gap:.4rem }
+  .sheet-head h2 { font-size:1.27rem }
+  .report,.editor,.result { padding-inline:1.1rem }
+  .report { padding-top:1rem; padding-bottom:1rem }
+  .editor { padding-top:1.1rem }
+  .legend { font-size:.78rem; gap:.96rem }
+  .legend i { width:.72rem }
+  .rooms,.weights,.atlas,.compare { grid-template-columns:1fr; gap:1rem }
+  .rooms:after { display:none }
+  .room+.room { border-top:1px solid var(--line); padding-top:1rem }
+  .room-name,.editor .room-name { margin-bottom:.7rem }
+  .room-name strong,.room-name h2,.room-name h3 { font-size:1.2rem }
+  .room-name small,.mix,.fixed { font-size:.85rem }
+  .mix { margin-top:.65rem; gap:1rem }
+  .seats { gap:clamp(3px,.9vw,5px) }
+  .subgrid .seats i { width:70%; margin-block:7% }
+  .breakout { margin-top:.45rem }
+  .breakout span b { display:inline; margin-left:.2rem; font-size:inherit }
+  .control { margin-top:.35rem }
+  .range-label { padding-top:.55rem }
+  .tools { margin-top:.6rem; padding-top:.3rem; justify-content:end }
+  .tools .legend { display:none }
+  .question-row { margin-top:1.55rem }
+  .choices { width:100%; display:grid; grid-template-columns:1fr 1fr 1.33fr; gap:.5rem }
+  .choices button { padding:.6rem .24rem }
+  .question-row h2 { font-size:1.53rem }
+  .flow { flex-wrap:wrap }
+  .tray { align-items:start; flex-direction:column; gap:.58rem }
+  .tray .primary { max-width:none }
+  .tray .primary svg { display:block }
+  .tray .actions,.tray .actions button { width:100% }
+  .compare .sheet,.mix-lab,.exercise,.exit { padding:1.2rem 1.05rem }
+  .compare .sheet { padding-bottom:.6rem }
+  .map { padding:.5rem 1.05rem }
+  .explanation { margin:1.65rem 0 }
+  .weights { gap:.6rem }
+  .compare td,.compare th,th,td,.sports th,.sports td { font-size:.9rem; padding:.63rem .24rem }
+  .rates td:nth-child(2),.rates td:nth-child(3) { width:24% }
+  .leader { min-width:3.1rem; padding:.14rem .3rem; font-size:.84rem }
+  .frac { font-size:.8rem }
+  .answer { padding:.72rem .75rem; gap:.55rem }
+  .sports td b { display:block; min-width:auto }
+  fieldset { display:grid; width:100%; margin:0 0 .9rem; padding:0 0 .35rem }
+  .dialog-heading { padding:.8rem 1.1rem }
+  .guide-body { padding:1rem 1.1rem 1.4rem }
+  .exit .actions { flex-wrap:wrap }
+  footer { margin-top:2.25rem; gap:.2rem; min-height:auto }
+  footer .actions { flex-wrap:wrap; gap:1rem }
+}
+@media (max-width:420px) {
+  .wrap { width:calc(100% - 28px) }
+  .brand svg { width:26px; height:26px }
+  .brand { font-size:1.24rem; gap:.33rem }
+  .bar [data-action=guide] svg { display:none }
+  .bar .actions { gap:.22rem }
+  .bar .quiet { padding:.28rem; font-size:.81rem }
+  .step { font-size:.76rem; gap:.25rem }
+  .report,.editor,.result,.exercise,.compare .sheet { padding-inline:.85rem }
+  .legend { font-size:.73rem; gap:.6rem }
+  .legend span { gap:.3rem }
+  .intro:not(.compact) h1 { font-size:clamp(1.96rem,8.8vw,2.28rem) }
+  .compact h1 { font-size:1.88rem }
+  .mix { gap:.75rem }
+  .mix>span+span { padding-left:.75rem }
+  .mix,.breakout,.fixed { font-size:.8rem }
+  .choices { gap:.48rem }
+  .choices button { font-size:.95rem; min-height:48px }
+  .choices button svg { display:none }
+  .compare td,.compare th,th,td,.sports th,.sports td { font-size:.83rem; padding:.58rem .18rem }
+  .compare .frac,.frac { font-size:.74rem }
+  .leader,.compare .leader { font-size:.79rem; min-width:2.7rem }
+  #restart .actions { flex-wrap:wrap }
+  footer .actions { gap:.7rem }
+}
+@media (max-width:359px) {
+  .brand { font-size:1.1rem }
+  .brand svg { width:23px; height:23px }
+  .step { font-size:.73rem }
+  .step span { display:none }
+  .sheet-head h2 { flex:1 0 100% }
+  .mix,.breakout { font-size:.75rem }
+  .breakout span b { display:block }
+  .room-name { gap:.24rem }
+  .sports td { font-size:.75rem }
+  .rates td:nth-child(2),.rates td:nth-child(3) { width:22% }
+  .compare table td,.rates td,.rates th { font-size:.78rem }
+  .barrow { grid-template-columns:2.45rem minmax(0,1fr) 5rem; font-size:.88rem }
+  .guide-body { padding:1rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important }
+}
+@media (forced-colors:active) {
+  .filled { background:CanvasText!important }
+  .barrow i,.step[aria-current],.primary,.answer[aria-pressed=true] { border:2px solid CanvasText }
+}
+@media print {
+  @page { size:auto; margin:16mm }
+  :root,body { color:black; background:white }
+  .mast,nav,footer,.skip,button,dialog,.tools,.control,.lattice { display:none!important }
+  .for-print>*:not(#paper) { display:none!important }
+  .for-print #paper[hidden] { display:block!important; white-space:pre-wrap; overflow-wrap:anywhere; font:10pt/1.4 "Courier New",monospace; color:black }
+  .sheet { border:1px solid #888; box-shadow:none; break-inside:avoid }
+  .filled { background:#222!important; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+}
+#compact-rates { display:none }
+#slip-preview { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.65; padding:1.1rem; background:#f4f7fa; border-radius:6px }
+.exit details { margin-top:.9rem }
+#save-app { display:inline-flex; align-items:center; min-height:44px; font-weight:630 }
+#paper { margin:0 }
+@media (max-width:700px) {
+  #compact-rates {
+    position:sticky; top:0; z-index:2; display:grid; grid-template-columns:1fr 1fr;
+    align-items:center; padding:.5rem 0 .7rem; margin-bottom:.8rem; background:white;
+    font-size:.76rem; line-height:1.4; border-bottom:1px solid var(--line);
+    gap:.45rem; text-align:center;
+  }
+  #compact-rates div { text-align:left; font-size:.82rem }
+  #compact-rates div:nth-child(2) { text-align:right }
+  #compact-rates div span { font-weight:600 }
+  #compact-rates strong { grid-column:1/-1; font-size:.77rem }
+  .editor { padding-top:.3rem }
+  input[type=range],.editor button { scroll-margin-top:6.5rem }
+}
+@media (max-width:450px) {
+  #compact-rates div { font-size:.75rem; display:grid; grid-template-columns:max-content max-content max-content; column-gap:.2rem; text-align:left }
+  #compact-rates div:nth-child(2) { justify-content:end }
+  #compact-rates div span { grid-column:1 / -1; grid-row:1 }
+  #compact-rates div b:first-of-type { grid-column:1; grid-row:2 }
+  #compact-rates div b:last-child { grid-column:3; grid-row:2 }
+}
+.quiz h2 { font-size:1.48rem; margin-bottom:1rem }
+.quiz .feedback { scroll-margin-bottom:6.6rem }
+#sum-note { scroll-margin-bottom:5.2rem }
+</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.5 5v14Q8 17 12 20q4-3 9.5-1V5Q16 3 12 6v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="light" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-8a7 7 0 0 0-14 0c0 4 4 4 4 8Zm1 4h4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1 0 10h-4m0-16-6 6 6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zm11-3h1"/></symbol>
+  </svg>
+  <a href="#content" class="skip">Skip to the lesson</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ad4d25" d="M1 6h27v29H1z"/><path fill="#2757bb" stroke="white" stroke-width="2" d="M9 2h22l8 8v23H9z"/><path fill="#c6dcff" d="M30 3v8h8z"/><path stroke="white" stroke-width="2.6" d="M15 12h11M15 18h18m-18 6h14"/></svg>
+        Same Headline
+      </div>
+      <div class="actions">
+        <button type="button" data-action="guide" class="quiet"><svg aria-hidden="true"><use href="#book"/></svg>Teacher guide</button>
+        <button type="button" data-action="restart" class="quiet" aria-label="Start over" title="Start over"><svg aria-hidden="true"><use href="#reset"/></svg><span class="wide">Start over</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav aria-label="Lesson progress" id="steps"></nav>
+    <main id="content" tabindex="-1">
+      <noscript>This lesson uses JavaScript to move counts between groups. You can also use the paper exercise in the teacher materials.</noscript>
+    </main>
+    <footer>
+      <span>Same Headline · A statistics lesson</span>
+      <div class="actions"><button type="button" data-action="sources" class="link">Sources &amp; credits</button>
+      <a href="index.html" download="same-headline.html" id="save-app" class="link" hidden>Save offline copy</a></div>
+    </footer>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-heading"><h2 id="guide-title">Teacher guide</h2><button aria-label="Close teacher guide" data-action="close" class="square"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="guide-body">
+      <p class="kicker">Introductory statistics · 12 minutes</p>
+      <p>Give pairs of students a copy desk assignment. A campus reporter wants to recommend East because its pass rate is higher. What can the editor print?</p>
+      <ol class="lesson">
+        <li><b>Predict · 2 minutes.</b> Ask each student to make a private prediction before seeing the subgroup scores. Ask which number would change their mind.</li>
+        <li><b>Build · 4 minutes.</b> One partner adjusts the counts. The other checks that the pass totals and group sizes stay fixed. Switch roles halfway through. Arrow keys move a slider one pass at a time.</li>
+        <li><b>Explain · 3 minutes.</b> Ask the pair to show how both tables fit the headline. Before changing the weights, ask which room would lead with an equal mix of students. What changed in the calculation?</li>
+        <li><b>Check · 3 minutes.</b> Have students work alone on the sports and library stories. Ask for the denominators, then ask what a fair comparison would require.</li>
+      </ol>
+      <button class="primary" data-action="sheet"><svg aria-hidden="true"><use href="#print"/></svg>Print blank worksheet</button>
+      <details><summary>Answer key and discussion prompts</summary>
+        <p>First-time passes of 12 in East and 42 in West put East ahead in both groups. Try 8 and 38 instead. West now leads 47.5% to 40% and 90% to 82.5%. The overall rates stay at 74% and 56%.</p>
+        <p>East has four times as many returning students as West. Ask what happens if the two rooms get identical weights. Ask why that still cannot tell us what would happen to a student who switched rooms.</p>
+        <p>Justice led in each season. Jeter led across both: 195/630 versus 149/551. Most of Jeter’s at-bats came in the higher-rate year. In the library story the branches have equal weights. North leads in both groups and overall.</p>
+        <p>For an extension, use the map after the build. Can a tie count as a reversal? Does the fraction of blue or orange squares tell us the probability of a real room’s result? No sampling process is specified.</p>
+      </details>
+      <details><summary>How to read an exit slip</summary>
+        <p>The slip records the initial prediction, the saved counts, help used and first answers. Use the prediction to start a discussion. Look for a valid split, an explanation that refers to unequal weights, a correct pooled comparison and a claim that avoids inferring cause.</p>
+        <p>Check the student’s reasoning aloud or on paper. Someone who used the example can still explain the mechanism. A correct click alone is weak evidence.</p>
+        <p>The lesson keeps answers in this tab until a restart or reload. Students decide whether to save a plain-text copy locally.</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="sources" aria-labelledby="source-title">
+    <div class="dialog-heading"><h2 id="source-title">Sources &amp; credits</h2><button aria-label="Close sources" data-action="close" class="square"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="guide-body">
+      <p>The campus and library cases are fictional. The baseball numbers come from regular-season batting records for 1995 and 1996.</p>
+      <ul class="lesson">
+        <li>Major League Baseball: <a target="_blank" rel="noopener noreferrer" href="https://www.mlb.com/player/derek-jeter-116539">Derek Jeter</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.mlb.com/player/david-justice-116798">David Justice</a>. H counts hits and AB counts at-bats.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://tasks.illustrativemathematics.org/content-standards/tasks/1588">Illustrative Mathematics, task 1588</a>, discusses the same batting records. This lesson uses its own questions.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://plato.stanford.edu/entries/paradox-simpson/">Stanford Encyclopedia of Philosophy</a> explains how associations can reverse when groups are combined.</li>
+        <li>The ASA’s <a target="_blank" rel="noopener noreferrer" href="https://amstat.quarto.pub/college-gaise/recommendations/recommendation-05.html">College GAISE recommendations</a> informed the lesson’s use of multiple variables.</li>
+      </ul>
+      <p>OpenAI Codex helped design the exercises, write the application and check the calculations. The lesson runs locally without an AI service. Source links open in a new tab and require internet access.</p>
+    </div>
+  </dialog>
+  <dialog id="restart" aria-labelledby="restart-title">
+    <div class="dialog-heading"><h2 id="restart-title">Start over?</h2></div>
+    <div class="guide-body">
+      <p>Your prediction, saved split and answers will be cleared from this tab. Downloaded copies will stay on your device.</p>
+      <div class="actions"><button class="outline" data-action="close" autofocus>Keep working</button><button class="primary" data-action="confirm">Start over</button></div>
+    </div>
+  </dialog>
+  <pre id="paper" hidden></pre>
+  <p id="live" aria-live="polite" aria-atomic="true" class="sr"></p>
+  <script>
+/* Counts are primary. Rounded display strings never decide a comparison. */
+(function (root, factory) {
+  const model = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = model;
+  else root.Headline = model;
+})(globalThis, function () {
+  "use strict";
+
+  const rooms = [
+    { name: "East", total: 74, first: 20, returning: 80 },
+    { name: "West", total: 56, first: 80, returning: 20 }
+  ].map(room => Object.freeze({
+    ...room,
+    min: Math.max(0, room.total - room.returning),
+    max: Math.min(room.first, room.total)
+  }));
+  const initial = Object.freeze([12, 42]);
+  const example = Object.freeze([8, 38]);
+
+  function fraction(n, d) {
+    if (!Number.isInteger(n) || !Number.isInteger(d) || d <= 0 || n < 0 || n > d) {
+      throw new RangeError("Expected a count between zero and the group size.");
+    }
+    return { n, d };
+  }
+  const percent = r => r.n * 100 / r.d;
+  const format = (value, places = 2) => Number(value.toFixed(places)) + "%";
+  const label = r => format(percent(r));
+  const compare = (a, b) => Math.sign(a.n * b.d - b.n * a.d);
+  const leader = (a, b) => ["West", "Tie", "East"][compare(a, b) + 1];
+
+  function analyze(pair) {
+    if (!Array.isArray(pair) || pair.length !== 2) throw new RangeError("Two counts required.");
+    const first = rooms.map((room, i) => fraction(pair[i], room.first));
+    const returning = rooms.map((room, i) => fraction(room.total - pair[i], room.returning));
+    const pooled = rooms.map(room => fraction(room.total, room.first + room.returning));
+    const leads = [leader(...first), leader(...returning)];
+    const kind = leads.includes("Tie") ? "tie" : leads[0] === leads[1] ? leads[0].toLowerCase() : "split";
+    return { first, returning, pooled, leads, kind, won: kind === "west" };
+  }
+
+  // Use a shared first-time percentage, independent of the observed enrollment mix.
+  function standardize(pair, weight) {
+    if (!Number.isInteger(weight) || weight < 0 || weight > 100) throw new RangeError("Invalid share.");
+    const s = analyze(pair);
+    return s.first.map((a, i) => {
+      const b = s.returning[i];
+      return fraction(weight * a.n * b.d + (100 - weight) * b.n * a.d, 100 * a.d * b.d);
+    });
+  }
+
+  const cases = [];
+  const counts = { east: 0, west: 0, split: 0, tie: 0 };
+  for (let y = rooms[1].max; y >= rooms[1].min; --y) {
+    for (let x = rooms[0].min; x <= rooms[0].max; ++x) {
+      const pair = Object.freeze([x, y]);
+      const { kind } = analyze(pair);
+      ++counts[kind];
+      cases.push(Object.freeze({ pair, kind }));
+    }
+  }
+  const winners = cases.filter(item => item.kind === "west").map(item => item.pair);
+  const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+  function nearest(pair) {
+    analyze(pair);
+    return winners.reduce((a, b) => distance(pair, a) <= distance(pair, b) ? a : b);
+  }
+  function hintStep(pair) {
+    const dest = nearest(pair);
+    if (distance(dest, pair) === 0) return null;
+    const i = Math.abs(dest[0] - pair[0]) >= Math.abs(dest[1] - pair[1]) ? 0 : 1;
+    const direction = Math.sign(dest[i] - pair[i]);
+    const next = pair.slice();
+    next[i] += direction;
+    return { next, i, direction };
+  }
+
+  function pool(rows) {
+    return fraction(rows.reduce((s, r) => s + r.n, 0), rows.reduce((s, r) => s + r.d, 0));
+  }
+  const seasons = [
+    [fraction(12, 48), fraction(183, 582)],
+    [fraction(104, 411), fraction(45, 140)]
+  ];
+  return Object.freeze({
+    rooms: Object.freeze(rooms), initial, example, analyze, standardize, compare, leader, label,
+    percent, format, nearest, hintStep, cases: Object.freeze(cases), counts: Object.freeze(counts),
+    pool, seasons
+  });
+});
+</script>
+  <script>
+(function () {
+  "use strict";
+  const M = window.Headline;
+  const $ = id => document.getElementById(id);
+  const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+  const colors = ["east", "west"];
+  const names = ["Predict", "Build", "Explain", "Check"];
+  const predictions = ["Yes", "No", "Not sure"];
+  const body = $("content");
+  const makeState = () => ({
+    guess: null, pair: [...M.initial], history: [], hints: 0, usedExample: false,
+    pinned: null, weight: 50, answers: {}, first: {}
+  });
+  let state = makeState();
+  let announcement;
+  // Download the unmodified file rather than a page with student answers or extension markup.
+  $("save-app").hidden = location.protocol === "file:" ||
+    !document.documentElement.hasAttribute("data-standalone");
+  const tell = message => {
+    clearTimeout(announcement);
+    $("live").textContent = "";
+    announcement = setTimeout(() => { $("live").textContent = message; }, 130);
+  };
+  const button = (action, text, cls = "outline", attrs = "") =>
+    `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${text}</button>`;
+  const fraction = r => `${r.n} / ${r.d}`;
+  const key = (name, i) => `<span class="key ${colors[i]}"><i></i>${name}</span>`;
+  const kicker = (num, name) => `<p class="kicker">${num} / ${name}</p>`;
+
+  function render(page, focus = true) {
+    $("steps").innerHTML = names.map((name, i) =>
+      `<div class="step${i < page ? " done" : ""}" ${i === page ? 'aria-current="step"' : ""}>
+        <span>${i < page ? icon("tick") : "0" + (i + 1)}</span>${name}</div>`).join("");
+    document.title = names[page] + " · Same Headline";
+    body.innerHTML = [predictView, buildView, explainView, checkView][page]();
+    if (page === 1) updateBoard(false);
+    if (page === 2) {
+      recalc();
+      mapReadout(state.pinned);
+      restoreQuestion("equal");
+      restoreQuestion("claim");
+    }
+    if (page === 3) restoreCheck();
+    if (focus) {
+      clearTimeout(announcement);
+      $("live").textContent = "";
+      body.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function seats(n, passed) {
+    return `<div class="seats" aria-hidden="true" style="--cols:${n / 5}">` +
+      Array.from({length:n}, (_, j) => `<i class="${j < passed ? "filled" : ""}"></i>`).join("") + "</div>";
+  }
+  const legend = `<div class="legend"><span><i class="filled"></i>Passed</span><span><i></i>Did not pass</span></div>`;
+  function predictView() {
+    return `<div class="intro">
+      ${kicker("Campus desk", "Fictional report")}
+      <h1>East leads, <span class="east">74%</span> to <span class="west">56%</span>.</h1>
+      <p>In each study room, 100 students took the same test. Some took it for the first time. Others had taken it before.</p>
+    </div>
+    <div class="sheet report">
+      <div class="sheet-head"><h2>Test results</h2>${legend}</div>
+      <div class="rooms">${M.rooms.map((room, i) => `
+        <section class="room ${colors[i]}" aria-label="${room.name} results">
+          <div class="room-name"><h3>${key(room.name, i)}</h3><strong>${room.total}<small> / 100 passed</small></strong></div>
+          ${seats(100, room.total)}
+          <p class="mix"><span><b>${room.first}</b> first-time</span><span><b>${room.returning}</b> returning</span></p>
+        </section>`).join("")}
+      </div>
+    </div>
+    <div class="question-row">
+      <div><h2 id="prediction">Could West have a higher pass rate in <em>both</em> groups?</h2>
+        <p>Make a prediction, then try it with the numbers.</p></div>
+      <div class="actions choices" role="group" aria-labelledby="prediction">${predictions.map((text, i) =>
+        button("predict", text + icon("forward"), "outline", `data-id="${i}"`)).join("")}</div>
+    </div>`;
+  }
+
+  function roomEditor(room, i) {
+    const name = room.name;
+    return `<section class="room ${colors[i]}" aria-label="${name} pass counts">
+      <div class="room-name">
+        <h2>${key(name, i)}</h2>
+        <span class="fixed">${icon("lock")} ${room.total} / 100 passed</span>
+      </div>
+      <div class="subgrid" aria-hidden="true" id="dots${i}" style="--first:${room.first}fr;--returning:${room.returning}fr"></div>
+      <div class="breakout"><span>First-time <b id="f${i}"></b></span><span>Returning <b id="r${i}"></b></span></div>
+      <label class="range-label" for="slide${i}">${name} first-time passes <strong aria-hidden="true" id="number${i}"></strong></label>
+      <div class="control">
+        ${button("nudge", "−", "square", `aria-label="Subtract one ${name} first-time pass" data-id="${i}" data-delta="-1"`)}
+        <input type="range" id="slide${i}" data-id="${i}" min="${room.min}" max="${room.max}" step="1" value="${state.pair[i]}" aria-describedby="rules">
+        ${button("nudge", "+", "square", `aria-label="Add one ${name} first-time pass" data-id="${i}" data-delta="1"`)}
+      </div>
+    </section>`;
+  }
+  function buildView() {
+    return `<div class="intro compact">
+      ${kicker("Campus desk", "Your prediction: " + predictions[state.guess])}
+      <h1>Put West ahead in both groups.</h1>
+      <p id="rules">Use the sliders to move passes between groups. Each room keeps the same group sizes and total passes.</p>
+    </div>
+    <div class="sheet editor">
+      <div id="compact-rates" aria-hidden="true"></div>
+      <div class="rooms">${M.rooms.map(roomEditor).join("")}</div>
+      <div class="tools">${legend}<div class="actions">
+        ${button("undo", icon("undo") + "Undo", "quiet", 'id="undo"')}
+        ${button("reset", icon("reset") + "Reset counts", "quiet", 'id="reset"')}
+      </div></div>
+    </div>
+    <section class="result" aria-label="Live group comparisons"><div id="table"></div>
+      <div class="tray" id="tray">
+        <div><strong id="progress"></strong><p id="comment"></p></div>
+        <div class="actions">
+          ${button("hint", icon("light") + "Hint", "outline", 'id="hint"')}
+          ${button("pin", "Compare splits" + icon("forward"), "primary", 'id="pin" hidden')}
+        </div>
+      </div>
+      <div class="help" id="help" hidden></div>
+    </section>
+    <details class="info"><summary>Why can’t West go below 36?</summary>
+      <p>Only 20 returning students took the test in West. Even if all 20 passed, at least 36 of West’s 56 passes must come from first-time students. East has only 20 first-time students, so its first-time count can range from 0 to 20.</p>
+    </details>`;
+  }
+
+  function table(pair, name, total = false) {
+    const a = M.analyze(pair);
+    const labels = ["First-time", "Returning", "Overall"];
+    return `<table class="rates"><caption class="${total ? "" : "sr"}">${name}</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col" class="east">East</th><th scope="col" class="west">West</th><th scope="col">Leader</th></tr></thead>
+      <tbody>${[a.first, a.returning, ...(total ? [a.pooled] : [])].map((row, j) => {
+        const ahead = M.leader(...row);
+        return `<tr><th scope="row">${labels[j]}</th>
+          ${row.map(r => `<td><span class="frac">${fraction(r)}</span><b>${M.label(r)}</b></td>`).join("")}
+          <td><span class="leader ${ahead.toLowerCase()}">${ahead}</span></td></tr>`;
+      }).join("")}</tbody></table>`;
+  }
+  function setPair(next, save = true) {
+    M.analyze(next);
+    if (next.every((n, i) => n === state.pair[i])) return;
+    if (save) {
+      state.history.push(state.pair.slice());
+      if (state.history.length > 500) state.history.shift();
+    }
+    state.pair = next.slice();
+    updateBoard();
+  }
+  function hintText() {
+    const step = M.hintStep(state.pair);
+    if (!step || !state.hints) return "";
+    const suggestions = [
+      "One pass changes the rate by 5 percentage points in a group of 20, but only 1.25 points in a group of 80. Which room has the smaller first-time group?",
+      "A pass moved from first-time to returning lowers one rate and raises the other. Aim for a low first-time rate in East and a high returning rate in West.",
+      `From here, ${step.direction > 0 ? "add one to" : "subtract one from"} ${M.rooms[step.i].name}’s first-time count. This hint updates after each move.`
+    ];
+    return `<p><b>Hint ${state.hints} of 3.</b> ${suggestions[state.hints - 1]}</p>` +
+      (state.hints === 3 ? button("example", "Load a worked example", "link") : "");
+  }
+  function updateBoard(announce = true) {
+    const a = M.analyze(state.pair);
+    M.rooms.forEach((room, i) => {
+      const first = a.first[i], ret = a.returning[i];
+      $("dots" + i).innerHTML = seats(first.d, first.n) + seats(ret.d, ret.n);
+      $("slide" + i).value = first.n;
+      $("slide" + i).setAttribute("aria-valuetext", `${first.n} of ${first.d} first-time students passed; ${ret.n} of ${ret.d} returning students passed`);
+      $("number" + i).textContent = first.n;
+      $("f" + i).textContent = fraction(first);
+      $("r" + i).textContent = fraction(ret);
+    });
+    body.querySelectorAll("[data-action=nudge]").forEach(el => {
+      const i = Number(el.dataset.id);
+      const next = state.pair[i] + Number(el.dataset.delta);
+      el.setAttribute("aria-disabled", next < M.rooms[i].min || next > M.rooms[i].max);
+    });
+    $("undo").setAttribute("aria-disabled", state.history.length === 0);
+    $("reset").setAttribute("aria-disabled", state.pair.every((v, i) => v === M.initial[i]));
+    $("compact-rates").innerHTML = [a.first, a.returning].map((rates, i) =>
+      `<div><span>${i ? "Returning" : "First-time"}</span> <b class="east">${M.label(rates[0])}</b> vs. <b class="west">${M.label(rates[1])}</b></div>`
+    ).join("") + `<strong>${a.won ? "West leads twice. Compare below." : "East vs. West"}</strong>`;
+    $("table").innerHTML = table(state.pair, "Current pass rates by group");
+    const n = a.leads.filter(name => name === "West").length;
+    $("progress").textContent = a.won ? "West leads both groups." : `West leads ${n} of 2 groups.`;
+    $("comment").textContent = a.won ? "East still leads overall, 74% to 56%. Save this split to see why." :
+      a.kind === "tie" ? "A tie doesn’t count. West’s rate must be higher in each row." :
+      a.kind === "split" ? "One row still favors East. Watch which group changes faster." :
+      "Check the percentage in each row.";
+    $("tray").classList.toggle("success", a.won);
+    $("pin").hidden = !a.won;
+    $("hint").hidden = a.won;
+    $("hint").innerHTML = icon("light") + (state.hints === 3 ? "Hide hints" : state.hints ? "Next hint" : "Hint");
+    $("help").hidden = a.won || !state.hints;
+    $("help").innerHTML = hintText();
+    if (announce) tell(`First-time: ${M.label(a.first[0])} East, ${M.label(a.first[1])} West. Returning: ${M.label(a.returning[0])} East, ${M.label(a.returning[1])} West. ${$("progress").textContent}`);
+  }
+
+  const questions = {
+    equal: {
+      prompt: "Who would lead if each group counted for half in both rooms?",
+      options: [
+        "East would lead because it still has 74 passes.",
+        "The rooms would tie because each group gets equal weight.",
+        "West would lead because both of its group rates are higher."
+      ],
+      feedback: [
+        "The 74 passes come from a mix of 20 first-time and 80 returning students. A half-and-half calculation gives the two groups equal weight instead.",
+        "Equal weights do not make the rates equal. Compare the two numbers in each row of your saved split.",
+        "West leads in both rows. With the same weights in each room, it keeps that lead."
+      ],
+      correct: 2
+    },
+    claim: {
+      prompt: "Which sentence can the campus editor print?",
+      options: [
+        "Moving a student to West would raise that student’s chance of passing.",
+        "In the saved split, West led in each group and East led overall.",
+        "The overall rates prove that East led among returning students."
+      ],
+      feedback: [
+        "These are different students. We don’t know how the same student would have fared in the other room.",
+        "The saved counts support both comparisons. They cannot tell us what caused either one.",
+        "Compare the two tables again. The returning group changes leaders even though neither overall rate changes."
+      ],
+      correct: 1
+    },
+    sports: {
+      prompt: "An editor wants to give each season half the weight. Would that reproduce the two-year batting averages?",
+      options: [
+        "Yes. Each player played in both seasons.",
+        "Yes. Justice led each year, so he must lead across the two years.",
+        "No. Jeter had most of his at-bats in 1996, when both players hit at a higher rate."
+      ],
+      feedback: [
+        "The seasons count in proportion to each player’s at-bats. Compare Jeter’s 48 at-bats in 1995 with his 582 in 1996.",
+        "Justice led each year, but pooling gives each at-bat the same weight. Look at Jeter’s two-year fraction.",
+        "About 92% of Jeter’s at-bats came in 1996, compared with about 25% of Justice’s. Giving each season half the weight would answer a different question."
+      ],
+      correct: 2
+    },
+    library: {
+      prompt: "Could South lead overall in this report?",
+      options: [
+        "No. Each branch has the same mix, and North leads in both rows.",
+        "Yes. Combining two groups always reverses the result.",
+        "We need individual records to find the overall rates."
+      ],
+      feedback: [
+        "North has 25 of 40 on time. South has 23 of 40. Both branches give each row half the weight.",
+        "A reversal is possible with unequal weights. Here every group has 20 books. Add the on-time counts for each branch.",
+        "The table already gives both the number on time and the number due. Add them separately for each branch."
+      ],
+      correct: 0
+    }
+  };
+  function quiz(id) {
+    const q = questions[id];
+    const level = id === "equal" || id === "claim" ? 2 : 3;
+    return `<div class="quiz" id="quiz-${id}" role="group" aria-labelledby="q-${id}">
+      <h${level} id="q-${id}">${q.prompt}</h${level}>
+      ${q.options.map((option, i) => button("answer", `<span>${String.fromCharCode(65 + i)}</span>${option}`, "answer",
+        `data-q="${id}" data-id="${i}" aria-pressed="false"`)).join("")}
+      <p class="feedback" id="feedback-${id}" role="status" hidden></p></div>`;
+  }
+  function solved(id) {
+    return id === "totals" ? state.answers.totals === true : state.answers[id] === questions[id].correct;
+  }
+  function restoreQuestion(id) {
+    const ans = state.answers[id];
+    if (ans === undefined) return;
+    $("quiz-" + id).querySelectorAll("button").forEach(el => {
+      el.setAttribute("aria-pressed", Number(el.dataset.id) === ans);
+      el.setAttribute("aria-disabled", solved(id));
+    });
+    const p = $("feedback-" + id);
+    p.hidden = false;
+    p.textContent = questions[id].feedback[ans];
+    p.className = "feedback " + (solved(id) ? "right" : "retry");
+    if (id === "equal") $("reason").hidden = !solved(id);
+    if (id === "claim") $("to-check").hidden = !solved(id);
+    if (id === "sports") $("library").hidden = !solved(id);
+    if (id === "library" && solved(id)) {
+      $("exit").hidden = false;
+      $("slip-preview").textContent = exitSlip();
+    }
+  }
+
+  function mapPanel() {
+    const labels = { east:"East twice", west:"West twice", split:"One each", tie:"At least one tie" };
+    return `<details class="sheet map"><summary>Explore all ${M.cases.length} possible splits</summary>
+      <p>Each square shows a possible pair of first-time pass counts. The map counts the possibilities without assigning them probabilities.</p>
+      <div class="atlas">
+        <div>
+          <p class="axis">West first-time passes: 56 at top, 36 at bottom</p>
+          <div class="lattice" id="lattice" aria-hidden="true">${M.cases.map((item, i) =>
+            `<i class="${item.kind}" data-point="${i}"></i>`).join("")}</div>
+          <p class="axis">East first-time passes: 0 to 20, left to right</p>
+        </div>
+        <div>
+          <ul class="map-key">${Object.entries(M.counts).map(([kind, n]) =>
+            `<li><i class="${kind}"></i>${labels[kind]} <b>${n}</b></li>`).join("")}</ul>
+          <p>Pick a square or move the sliders. Your saved split stays put.</p>
+          ${M.rooms.map((room, i) => `<div class="${colors[i]}">
+            <label class="range-label" for="map${i}">${room.name} first-time passes <strong id="v${i}"></strong></label>
+            <input type="range" id="map${i}" value="${state.pinned[i]}" min="${room.min}" max="${room.max}">
+          </div>`).join("")}
+          <p id="preview" role="status"></p>
+        </div>
+      </div>
+    </details>`;
+  }
+  function mapReadout(pair) {
+    const a = M.analyze(pair);
+    pair.forEach((value, i) => {
+      $("map" + i).value = value;
+      $("v" + i).textContent = value;
+    });
+    const place = (M.rooms[1].max - pair[1]) * (M.rooms[0].max + 1) + pair[0];
+    $("lattice").querySelector(".cursor")?.classList.remove("cursor");
+    $("lattice").children[place].classList.add("cursor");
+    $("preview").textContent = `East vs. West: first-time ${M.label(a.first[0])} vs. ${M.label(a.first[1])} (${a.leads[0]}), returning ${M.label(a.returning[0])} vs. ${M.label(a.returning[1])} (${a.leads[1]}).`;
+  }
+  function explainView() {
+    return `<div class="intro compact">${kicker("Campus desk", "The edit")}
+      <h1>Same headline. Different leaders.</h1>
+      <p>Your prediction: ${predictions[state.guess]}. Both tables fit the report. Only the second puts West ahead in each group.</p></div>
+    <div class="compare">
+      <div class="sheet">${table(M.initial, "Starting split", true)}</div>
+      <div class="sheet">${table(state.pinned, "Saved split", true)}</div>
+    </div>
+    <section class="sheet exercise">
+      ${quiz("equal")}
+      <div class="flow">${button("back-build", icon("back") + "Edit split", "quiet")}</div>
+    </section>
+    <div id="reason" hidden>
+    <div class="explanation">
+      <h2>Where did East’s lead come from?</h2>
+      <p>Returning students passed at a higher rate in each room in the saved split. They made up 80% of East but only 20% of West. That higher rate carries more weight in East’s overall result.</p>
+      <p>Statisticians call this reversal <strong>Simpson’s paradox</strong>. A comparison can change direction when we pool groups with different weights.</p>
+    </div>
+    <section class="sheet mix-lab">
+      <h2>Give both rooms the same mix</h2>
+      <p>Keep the saved group rates. Change only how much each group counts in both rooms.</p>
+      <div class="weights">
+        <div>
+          <label class="range-label" for="weight">First-time share <strong id="share"></strong></label>
+          <input type="range" id="weight" min="0" max="100" step="1" value="${state.weight}">
+          <div class="edges"><span>All returning</span><span>All first-time</span></div>
+          ${button("half", "Use 50 / 50", "link")}
+        </div>
+        <div id="bars"></div>
+      </div>
+      <p id="difference" role="status"></p>
+      <details><summary>Show the weighted calculation</summary><div id="arithmetic"></div></details>
+    </section>
+    ${mapPanel()}
+    <section class="sheet exercise">
+      ${quiz("claim")}
+      <div class="flow">${button("to-check", "Try a new story" + icon("forward"), "primary", 'id="to-check" hidden')}</div>
+    </section>
+    </div>`;
+  }
+  function recalc() {
+    const share = Number($("weight").value);
+    state.weight = share;
+    const a = M.analyze(state.pinned);
+    const rates = M.standardize(state.pinned, share);
+    $("share").textContent = share + "%";
+    $("weight").setAttribute("aria-valuetext", `${share}% first-time, ${100 - share}% returning`);
+    $("bars").innerHTML = rates.map((r, i) => `<div class="barrow ${colors[i]}"><b>${M.rooms[i].name}</b>
+      <div aria-hidden="true"><i style="width:${M.percent(r)}%"></i></div><b>${M.format(M.percent(r), 4)}</b></div>`).join("");
+    const gap = Number((M.percent(rates[1]) - M.percent(rates[0])).toFixed(4));
+    $("difference").textContent = `With ${share}% first-time and ${100 - share}% returning, West leads by ${gap} percentage ${gap === 1 ? "point" : "points"}.`;
+    $("arithmetic").innerHTML = rates.map((r, i) =>
+      `<p><b>${M.rooms[i].name}:</b> (${share}/100 × ${M.label(a.first[i])}) + (${100 - share}/100 × ${M.label(a.returning[i])}) = ${M.format(M.percent(r), 4)}</p>`).join("");
+  }
+
+  const players = ["Derek Jeter", "David Justice"];
+  function checkView() {
+    return `<div class="intro compact">${kicker("Sports desk", "Real data")}
+      <h1>Who led across both seasons?</h1>
+      <p>David Justice had a higher batting average than Derek Jeter in each season. A reporter says Justice must also have led across both years. Check that claim.</p></div>
+    <section class="sheet exercise">
+      <h2>1995 and 1996 regular seasons</h2>
+      <p>Batting average means hits divided by at-bats. Each cell shows hits / at-bats and the average to three decimal places.</p>
+      <table class="sports">
+        <caption class="sr">Hits, at-bats and batting average by player and year</caption>
+        <thead><tr><th scope="col">Player</th><th scope="col">1995</th><th scope="col">1996</th></tr></thead>
+        <tbody>${M.seasons.map((row, i) => `<tr><th scope="row">${players[i]}</th>
+          ${row.map(r => `<td>${fraction(r)} <b>${(r.n / r.d).toFixed(3)}</b></td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+      <p class="source-note">Source: MLB player records. ${button("sources", "View sources", "link")}</p>
+      <form id="totals" novalidate>
+        <h3>Add the two years for each player.</h3>
+        ${players.map((name, i) => `<fieldset><legend>${name}</legend>
+          ${["Hits", "At-bats"].map((label, j) => `<label>${label}<input id="n${i * 2 + j}" aria-describedby="sum-note" required type="text" inputmode="numeric" maxlength="4" pattern="[0-9]+" autocomplete="off"></label>`).join("")}</fieldset>`).join("")}
+        <button class="primary" type="submit" id="verify">Check totals</button>
+        <p class="feedback" id="sum-note" role="status" hidden></p>
+      </form>
+      <div id="why" hidden>${quiz("sports")}</div>
+    </section>
+    <section class="sheet exercise" id="library" hidden>
+      ${kicker("Library desk", "Fictional report")}
+      <h2>On-time book returns</h2>
+      <p>Each branch had 20 fiction books and 20 nonfiction books due. The table shows how many came back on time.</p>
+      <table class="sports">
+        <caption class="sr">On-time returns out of books due</caption>
+        <thead><tr><th scope="col">Books</th><th scope="col">North</th><th scope="col">South</th></tr></thead>
+        <tbody><tr><th scope="row">Fiction</th><td>9 / 20</td><td>8 / 20</td></tr>
+          <tr><th scope="row">Nonfiction</th><td>16 / 20</td><td>15 / 20</td></tr></tbody>
+      </table>
+      ${quiz("library")}
+    </section>
+    <section class="sheet exit" id="exit" hidden>
+      <h2>File your correction</h2>
+      <p>Finish this sentence aloud or on paper: “East leads overall, but before recommending a room I’d need to know…”</p>
+      <p>Your slip includes the saved split, help used and first attempts. It stays on this device unless you share it.</p>
+      <details><summary>Read your exit slip</summary><pre id="slip-preview"></pre></details>
+      <div class="actions">${button("slip", icon("down") + "Save exit slip", "primary")}
+      ${button("print-slip", icon("print") + "Print", "outline")}</div>
+    </section>
+    <div class="flow">${button("back-explain", icon("back") + "Review the rooms", "quiet")}</div>`;
+  }
+  const totals = M.seasons.map(M.pool);
+  const expected = totals.flatMap(r => [r.n, r.d]);
+  function verify() {
+    const fields = expected.map((_, i) => $("n" + i));
+    const values = fields.map(el => el.value.trim());
+    const invalid = values.findIndex(v => !/^\d{1,4}$/.test(v));
+    const note = $("sum-note");
+    note.hidden = false;
+    note.className = "feedback retry";
+    fields.forEach(el => el.removeAttribute("aria-invalid"));
+    if (invalid !== -1) {
+      fields[invalid].setAttribute("aria-invalid", "true");
+      note.textContent = "Enter a whole number in each box. Use the counts before and after the slash.";
+      fields[invalid].focus();
+      return;
+    }
+    const numbers = values.map(Number);
+    state.first.totals ??= numbers;
+    const wrong = numbers.findIndex((v, i) => v !== expected[i]);
+    if (wrong !== -1) {
+      const i = Math.floor(wrong / 2);
+      const row = M.seasons[i];
+      const attr = wrong % 2 ? "d" : "n";
+      fields[wrong].setAttribute("aria-invalid", "true");
+      note.textContent = `Check ${players[i]}’s ${attr === "d" ? "at-bats" : "hits"}. Add ${row[0][attr]} and ${row[1][attr]}.`;
+      fields[wrong].focus();
+      return;
+    }
+    state.draft = values;
+    state.answers.totals = true;
+    fields.forEach(el => { el.readOnly = true; });
+    $("verify").hidden = true;
+    $("why").hidden = false;
+    note.className = "feedback right";
+    note.textContent = `Jeter led overall. ${totals.map((r, i) => players[i] + ": " + fraction(r) + " = " + (r.n / r.d).toFixed(3)).join(". ")}.`;
+  }
+  function restoreCheck() {
+    const nums = state.draft || [];
+    nums.forEach((v, i) => { $("n" + i).value = v; });
+    if (solved("totals")) verify();
+    restoreQuestion("sports");
+    restoreQuestion("library");
+  }
+
+  function exitSlip() {
+    const s = M.analyze(state.pinned);
+    function answer(id) {
+      const q = questions[id];
+      return [q.prompt, "First answer: " + q.options[state.first[id]],
+        "After checking: " + q.options[state.answers[id]], ""].join("\n");
+    }
+    const numbers = state.first.totals;
+    return [
+      "SAME HEADLINE  /  Exit slip",
+      "",
+      "Could West lead within both groups? Initial prediction: " + predictions[state.guess],
+      "Highest hint viewed: " + (state.maxHints || 0) + " of 3",
+      "Worked example loaded: " + (state.usedExample ? "yes" : "no"),
+      "",
+      "Saved split (fictional)",
+      ...["first", "returning", "pooled"].map((group, i) =>
+        ["First-time", "Returning", "Overall"][i] + ": " +
+        s[group].map((r, j) => M.rooms[j].name + " " + fraction(r) + " (" + M.label(r) + ")").join("; ")),
+      "",
+      answer("equal"), answer("claim"),
+      "Baseball: first complete attempt, hits / at-bats",
+      ...players.map((name, i) => `${name}: ${numbers[2 * i]} / ${numbers[2 * i + 1]}`),
+      "Checked totals: Jeter 195 / 630, Justice 149 / 551.",
+      "",
+      answer("sports"), answer("library"),
+      "In my own words: How can the leader change when we combine the groups?",
+      "", "", "What information would I need before recommending a study room?",
+      ""
+    ].join("\n");
+  }
+  const worksheet = [
+    "SAME HEADLINE  /  Copy desk worksheet",
+    "",
+    "CAMPUS DESK  /  Fictional data",
+    "East had 74 passes in 100 tests. West had 56 in 100. Each student took one test in this report.",
+    "Could West have a higher pass rate among both first-time and returning students? Predict before calculating.",
+    "Prediction and reason: _______________________________________________",
+    "",
+    "                         East             West",
+    "First-time passes        12 / 20          42 / 80",
+    "Returning passes         62 / 80          14 / 20",
+    "",
+    "Find different pass counts. Keep every group size and both overall rates. Try to put West ahead in each row.",
+    "First-time passes       ___ / 20         ___ / 80",
+    "Returning passes        ___ / 80         ___ / 20",
+    "",
+    "Calculate the rates. If first-time and returning students counted equally, who would lead? What can you tell a student choosing a room?",
+    "_____________________________________________________________________",
+    "_____________________________________________________________________",
+    "",
+    "SPORTS DESK  /  MLB regular seasons, hits / at-bats",
+    "                   1995           1996           Combined",
+    "Derek Jeter        12 / 48        183 / 582      ___ / ___",
+    "David Justice     104 / 411        45 / 140      ___ / ___",
+    "Who led in each season? Across both? Explain the role of at-bats.",
+    "_____________________________________________________________________",
+    "",
+    "LIBRARY DESK  /  Fictional data, on-time returns / books due",
+    "North: fiction 9 / 20, nonfiction 16 / 20.",
+    "South: fiction 8 / 20, nonfiction 15 / 20.",
+    "Could South lead overall? Explain what differs from the sports story.",
+    "_____________________________________________________________________"
+  ].join("\n");
+  function download(name, content, mime) {
+    const uri = URL.createObjectURL(new Blob([content], {type: mime + ";charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href = uri;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(uri), 30000);
+    tell("Download requested: " + name);
+  }
+  function paper(text) {
+    document.querySelector("dialog[open]")?.close();
+    $("paper").textContent = text;
+    document.body.classList.add("for-print");
+    window.print();
+  }
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("for-print");
+    $("paper").textContent = "";
+  });
+  function openDialog(name) {
+    const dialog = $(name);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  document.addEventListener("input", event => {
+    const el = event.target;
+    if (el.id === "weight") recalc();
+    if (el.id.startsWith("slide")) {
+      const next = state.pair.slice();
+      next[Number(el.dataset.id)] = Number(el.value);
+      setPair(next);
+    }
+    if (el.id === "map0" || el.id === "map1") {
+      mapReadout([Number($("map0").value), Number($("map1").value)]);
+    }
+    if (el.closest("#totals")) {
+      state.draft = expected.map((_, i) => $("n" + i).value);
+      el.removeAttribute("aria-invalid");
+    }
+  });
+  document.addEventListener("submit", event => {
+    if (event.target.id !== "totals") return;
+    event.preventDefault();
+    verify();
+    if (solved("totals")) {
+      $("q-sports").tabIndex = -1;
+      $("q-sports").focus({preventScroll: true});
+      $("sum-note").scrollIntoView({block:"nearest"});
+    }
+  });
+  document.addEventListener("click", event => {
+    const tile = event.target.closest("[data-point]");
+    if (tile) {
+      mapReadout(M.cases[Number(tile.dataset.point)].pair);
+      return;
+    }
+    const el = event.target.closest("[data-action]");
+    if (!el || el.getAttribute("aria-disabled") === "true") return;
+    const index = Number(el.dataset.id);
+    const action = el.dataset.action;
+    switch (action) {
+      case "guide": case "sources": case "restart": openDialog(action); break;
+      case "close": el.closest("dialog").close(); break;
+      case "confirm":
+        $("restart").close();
+        state = makeState();
+        render(0);
+        break;
+      case "predict":
+        state.guess = index;
+        render(1);
+        break;
+      case "nudge": {
+        const next = state.pair.slice();
+        next[index] += Number(el.dataset.delta);
+        setPair(next);
+        break;
+      }
+      case "undo": if (state.history.length) setPair(state.history.pop(), false); break;
+      case "reset": setPair(M.initial); break;
+      case "hint":
+        state.hints = (state.hints + 1) % 4;
+        state.maxHints = Math.max(state.maxHints || 0, state.hints);
+        updateBoard(false);
+        tell($("help").querySelector("p")?.textContent || "Hints hidden.");
+        break;
+      case "example":
+        state.usedExample = true;
+        setPair(M.example);
+        $("pin").focus();
+        break;
+      case "pin":
+        if (M.analyze(state.pair).won) {
+          state.pinned = state.pair.slice();
+          render(2);
+        }
+        break;
+      case "half": $("weight").value = 50; recalc(); break;
+      case "back-build": render(1); break;
+      case "answer": {
+        const id = el.dataset.q;
+        if (solved(id)) return;
+        state.first[id] ??= index;
+        state.answers[id] = index;
+        restoreQuestion(id);
+        $("feedback-" + id).scrollIntoView({block:"nearest"});
+        break;
+      }
+      case "to-check": if (solved("claim")) render(3); break;
+      case "back-explain": render(2); break;
+      case "slip": download("same-headline-exit.txt", exitSlip(), "text/plain"); break;
+      case "print-slip": paper(exitSlip()); break;
+      case "sheet": paper(worksheet); break;
+    }
+  });
+  render(0, false);
+})();
+</script>
+</body>
+</html>
